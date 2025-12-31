@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Lá Thư Năm Mới VIP</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffd6e9, #ffb3d9, #ff99c8, #ffcce6);
+        background-size: 400% 400%;
+        animation: bgMove 12s ease infinite;
+        overflow: hidden;
+        font-family: "Segoe UI", sans-serif;
+        padding: 0 10px; /* mobile friendly */
+    }
+
+    @keyframes bgMove {
+        0%{background-position:0% 50%}
+        50%{background-position:100% 50%}
+        100%{background-position:0% 50%}
+    }
+
+    /* Pháo hoa */
+    .firework {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        animation: explode 800ms ease-out forwards;
+        pointer-events: none;
+    }
+    @keyframes explode {
+        0% {opacity: 1; transform: scale(1);}
+        100% {opacity: 0; transform: scale(15);}
+    }
+
+    /* Bokeh ánh sáng */
+    .bokeh {
+        position: fixed;
+        width: 150px;
+        height: 150px;
+        background: radial-gradient(circle, rgba(255,255,255,0.8), transparent 60%);
+        border-radius: 50%;
+        filter: blur(20px);
+        opacity: 0.4;
+        animation: drift 10s infinite linear;
+        pointer-events: none;
+    }
+    @keyframes drift {
+        0% { transform: translate(0,0) scale(1); }
+        100% { transform: translate(200px, -200px) scale(1.4); }
+    }
+
+    /* PHẦN BAO THƯ */
+    .envelope {
+        width: 380px;
+        max-width: 92vw;
+        height: 260px;
+        background: #fff;
+        border-radius: 16px;
+        position: relative;
+        cursor: pointer;
+        box-shadow: 0 14px 45px rgba(255, 0, 150, 0.35);
+        transition: transform .6s ease, box-shadow .6s ease;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(6px);
+    }
+
+    .envelope:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 25px 65px rgba(255, 0, 150, 0.55);
+    }
+
+    /* Glow siêu sáng */
+    .envelope::after {
+        content: "";
+        position: absolute;
+        inset: -15px;
+        border-radius: 20px;
+        background: linear-gradient(45deg, #ff69b4, #ffc3e6, #ffffff);
+        filter: blur(30px);
+        opacity: 0.75;
+        z-index: -1;
+        animation: glow 4s ease infinite;
+    }
+    @keyframes glow {
+        0% {opacity: .4}
+        50% {opacity: .9}
+        100% {opacity: .4}
+    }
+
+    .flap {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 55%;
+        background: #ffa6d6;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top;
+        transition: transform 0.7s cubic-bezier(.45, .06, .18, 1.3);
+        border-radius: 16px 16px 0 0;
+    }
+
+    /* LÁ THƯ */
+    .letter {
+        position: absolute;
+        width: 90%;
+        height: 80%;
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 20px;
+        padding: 25px 30px;
+        font-size: 17px;
+        line-height: 1.55;
+        color: #c2186b;
+        opacity: 0;
+        transition: all 1s ease;
+        overflow-y: auto;
+
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(.75);
+        box-shadow: 0 0 35px rgba(255, 120, 160, 0.35);
+    }
+
+    .open .flap {
+        transform: rotateX(180deg);
+    }
+
+    .open .letter {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        color: #ff4da6;
+        opacity: 0.9;
+        pointer-events: none;
+        animation: rise 6s linear infinite;
+    }
+
+    @keyframes rise {
+        0% { transform: translateY(0) scale(0.9); opacity: 1; }
+        100% { transform: translateY(-120vh) scale(1.8); opacity: 0; }
+    }
+
+    /* Flower */
+    .flower {
+        position: fixed;
+        top: -10px;
+        font-size: 20px;
+        animation: fall linear infinite;
+        pointer-events: none;
+    }
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Sparkle */
+    .sparkle {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.9;
+        filter: blur(1px);
+        animation: twinkle 3s infinite ease-in-out;
+        pointer-events: none;
+    }
+    @keyframes twinkle {
+        0%,100% {opacity:.2; transform:scale(.5);}
+        50% {opacity:1; transform:scale(1.4);}
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Envelope -->
+<div class="envelope" onclick="openLetter()">
+
+    <div class="flap"></div>
+
+    <div class="letter">
+        Cảm ơn Minh Tuấn đã xuất hiện vào những ngày cuối năm 2025. Chị cứ nghĩ là phải rất lâu nữa mới tiếp tục thích một ai đó, ai ngờ Minh Tuấn lại tới, chị chẳng đành bỏ lỡ cơ hội này. Mặc dù ở cạnh nhau chưa lâu, cũng chỉ mới quen nhau nhưng mà bấy nhiêu đó cũng đủ chị cười cả ngày rồi.
+        
+        Minh Tuấn là ngoại lệ của ngoại lệ, chị chẳng bao giờ nghĩ rằng sẽ quen một ai kém tuổi, ấy vậy giờ lại thích Minh Tuấn nhiều ơi là nhiều. Chị biết rằng phía trước còn nhiều khó khăn, cuộc sống sẽ có lúc không như ý... nhưng chị mong rằng chị và Minh Tuấn sẽ cùng nhau vượt qua vì tụi mình thương nhau, tụi mình muốn cùng nhau.
+        
+        Chị thích ôm, thích được ôm. Chị chưa từng nói điều này trước đây mà mỗi lần gặp nhau Minh Tuấn lúc nào cũng đưa tay chờ sẵn, chỉ đợi chị chạy vào lòng. Thật sự cảm giác đó rất rung động.
+        
+        Chị và Minh Tuấn đều giống nhau, đều có những muộn phiền riêng. Nhưng mà đừng lo quá, chị luôn ở đây, cạnh bên và lắng nghe Minh Tuấn bất cứ lúc nào.
+        
+        Sang năm mới, chúc Minh Tuấn thật khỏe mạnh, yêu bản thân hơn, học giỏi hơn và đẹp trai hơn nhé. Chị hy vọng rằng chị và Minh Tuấn sẽ có thêm nhiều, thật nhiều kỷ niệm đẹp bên nhau. Không chỉ là vài đoạn ký ức đáng nhớ, mà là cả một hành trình dài cạnh nhau.
+        
+        Nếu sau này có giận hờn, chị hy vọng rằng cả hai vẫn sẽ chọn ở lại, chọn thương nhau thêm một lần nữa.
+    </div>
+</div>
+
+<script>
+function openLetter(){
+    document.querySelector('.envelope').classList.toggle('open');
+
+    // Bắn pháo hoa khi mở
+    for(let i=0;i<20;i++){
+        const fw = document.createElement("div");
+        fw.classList.add("firework");
+        fw.style.left = (50 + (Math.random()*40 - 20)) + "vw";
+        fw.style.top = (35 + (Math.random()*30 - 15)) + "vh";
+        fw.style.background = ["#fff","#ffebf7","#ff80c8"][Math.floor(Math.random()*3)];
+        document.body.appendChild(fw);
+        setTimeout(()=>fw.remove(),900);
+    }
+}
+
+/* Hearts */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.classList.add("heart");
+    h.textContent="❤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(18+Math.random()*22)+"px";
+    h.style.animationDuration=(5+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+},700);
+
+/* Sparkle */
+setInterval(()=>{
+    const s=document.createElement("div");
+    s.classList.add("sparkle");
+    s.style.top=Math.random()*100+"vh";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),4000);
+},200);
+
+/* Flower */
+setInterval(()=>{
+    const f=document.createElement("div");
+    f.classList.add("flower");
+    f.textContent=["🌸","💮","🌺","🌷"][Math.floor(Math.random()*4)];
+    f.style.left=Math.random()*100+"vw";
+    f.style.fontSize=(14+Math.random()*16)+"px";
+    f.style.animationDuration=(4+Math.random()*5)+"s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),9000);
+},650);
+
+/* Bokeh */
+for(let i=0;i<6;i++){
+    const b=document.createElement("div");
+    b.classList.add("bokeh");
+    b.style.top=Math.random()*100+"vh";
+    b.style.left=Math.random()*100+"vw";
+    b.style.animationDuration=(8+Math.random()*5)+"s";
+    document.body.appendChild(b);
+}
+</script>
+
+</body>
+</html>
